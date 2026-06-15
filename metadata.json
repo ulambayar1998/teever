@@ -1,0 +1,6 @@
+{
+  "name": "Oron Nutgiin Teever - Intercity Carpool",
+  "description": "A carpooling and ride-sharing application for traveling between Ulaanbaatar and the 21 provinces of Mongolia, matching drivers and passengers with secure bookings, driver verification, and insurance coverage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

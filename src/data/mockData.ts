@@ -1,0 +1,225 @@
+import { AimagType, Trip, PassengerRequest, Booking, PackageDelivery } from '../types';
+
+export const AIMAGS: { name: AimagType; code: string; region: string }[] = [
+  { name: 'Улаанбаатар', code: 'UB', region: 'Төв' },
+  { name: 'Архангай', code: 'AR', region: 'Хангай' },
+  { name: 'Баян-Өлгий', code: 'BO', region: 'Баруун' },
+  { name: 'Баянхонгор', code: 'BH', region: 'Хангай' },
+  { name: 'Булган', code: 'BU', region: 'Хангай' },
+  { name: 'Говь-Алтай', code: 'GA', region: 'Баруун' },
+  { name: 'Говьсүмбэр', code: 'GS', region: 'Зүүн-Өмнө' },
+  { name: 'Дархан-Уул', code: 'DA', region: 'Төв' },
+  { name: 'Дорнод', code: 'DO', region: 'Зүүн' },
+  { name: 'Дорноговь', code: 'DG', region: 'Зүүн-Өмнө' },
+  { name: 'Дундговь', code: 'DU', region: 'Төв' },
+  { name: 'Завхан', code: 'ZA', region: 'Баруун' },
+  { name: 'Орхон', code: 'OR', region: 'Хангай' },
+  { name: 'Өвөрхангай', code: 'OV', region: 'Хангай' },
+  { name: 'Өмнөговь', code: 'UM', region: 'Говь' },
+  { name: 'Сухбаатар', code: 'SU', region: 'Зүүн' },
+  { name: 'Сэлэнгэ', code: 'SE', region: 'Төв' },
+  { name: 'Төв', code: 'TO', region: 'Төв' },
+  { name: 'Увс', code: 'UV', region: 'Баруун' },
+  { name: 'Ховд', code: 'KH', region: 'Баруун' },
+  { name: 'Хөвсгөл', code: 'KV', region: 'Хангай' },
+  { name: 'Хэнтий', code: 'HE', region: 'Зүүн' },
+];
+
+export const INITIAL_TRIPS: Trip[] = [
+  {
+    id: 'trip-1',
+    driverId: 'drv-bat',
+    driverName: 'Бат-Эрдэнэ Г.',
+    driverPhone: '99112233',
+    driverAvatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200',
+    carModel: 'Toyota Prius 30 (Цагаан)',
+    carNumber: '4567 УББ',
+    carPhoto: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&q=80&w=400',
+    departure: 'Улаанбаатар',
+    destination: 'Орхон', // Erdenet
+    departureTime: '2026-06-10T08:00',
+    pricePerSeat: 25000,
+    totalSeats: 4,
+    availableSeats: 3,
+    description: 'Ачаа багатай, соёлтой зорчигч авна. Сонгинохайрхан дүүргээс хөдөлнө. Зам зуур Дарханаар дайрна.',
+    insuranceIncluded: true,
+    insurancePackageName: 'Орон нутгийн хамтын аяны даатгал (Үндсэн багц)',
+    stops: ['Дархан-Уул', 'Орхон'],
+    status: 'ACTIVE',
+    passengerIds: ['booking-user-initial'],
+    acceptsDeliveries: true,
+    driverExperienceYears: 8,
+    carManufacturedYear: 2011,
+    carImportedYear: 2018
+  },
+  {
+    id: 'trip-2',
+    driverId: 'drv-bold',
+    driverName: 'Болд Б.',
+    driverPhone: '88110099',
+    driverAvatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200',
+    carModel: 'Toyota Alphard (Хар)',
+    carNumber: '1122 УАР',
+    carPhoto: 'https://images.unsplash.com/photo-1517524206127-48bbd363f3d7?auto=format&fit=crop&q=80&w=400',
+    departure: 'Улаанбаатар',
+    destination: 'Хөвсгөл', // Murun
+    departureTime: '2026-06-12T06:30',
+    pricePerSeat: 65000,
+    totalSeats: 7,
+    availableSeats: 7,
+    description: 'Жуулчдын ангиллын тухтай тэрэг, ачааны зай томтой. Аяллын тусгай даатгал багтсан. Мөрөн хот шууд орно.',
+    insuranceIncluded: true,
+    insurancePackageName: 'Алтан Жолоо орон нутгийн иж бүрэн даатгал',
+    stops: ['Булган', 'Хөвсгөл'],
+    status: 'ACTIVE',
+    passengerIds: [],
+    acceptsDeliveries: true,
+    driverExperienceYears: 12,
+    carManufacturedYear: 2015,
+    carImportedYear: 2021
+  },
+  {
+    id: 'trip-3',
+    driverId: 'drv-suren',
+    driverName: 'Сүрэнбат Д.',
+    driverPhone: '95156688',
+    driverAvatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=200',
+    carModel: 'Hyundai Starex (Саарал)',
+    carNumber: '8899 УБЕ',
+    carPhoto: 'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&q=80&w=400',
+    departure: 'Улаанбаатар',
+    destination: 'Өмнөговь', // Dalanzadgad
+    departureTime: '2026-06-11T05:00',
+    pricePerSeat: 50000,
+    totalSeats: 11,
+    availableSeats: 9,
+    description: 'Даланзадгад чиглэлд хөдөлнө. Даатгал багтсан. Оройдоо очно. Цэвэрхэн тухтай суудалтай.',
+    insuranceIncluded: true,
+    insurancePackageName: 'Орон нутгийн хамтын аяны даатгал (Үндсэн багц)',
+    stops: ['Дундговь', 'Өмнөговь'],
+    status: 'ACTIVE',
+    passengerIds: [],
+    acceptsDeliveries: false,
+    driverExperienceYears: 15,
+    carManufacturedYear: 2013,
+    carImportedYear: 2019
+  },
+  {
+    id: 'trip-4',
+    driverId: 'drv-nomin',
+    driverName: 'Номин-Эрдэнэ Э.',
+    driverPhone: '99228833',
+    driverAvatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=200',
+    carModel: 'Toyota Prius Alpha (Мөнгөлөг)',
+    carNumber: '3435 УБА',
+    carPhoto: 'https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&q=80&w=400',
+    departure: 'Улаанбаатар',
+    destination: 'Дархан-Уул',
+    departureTime: '2026-06-09T14:00',
+    pricePerSeat: 20000,
+    totalSeats: 4,
+    availableSeats: 4,
+    description: 'Ажлын шугамаар Дархан орно. Ачаа багатай 2 хүн авна. Найдвартай даатгалтай.',
+    insuranceIncluded: true,
+    insurancePackageName: 'Тээврийн зорчигчийн албан журмын даатгал',
+    stops: ['Дархан-Уул'],
+    status: 'ACTIVE',
+    passengerIds: [],
+    acceptsDeliveries: true,
+    driverExperienceYears: 6,
+    carManufacturedYear: 2012,
+    carImportedYear: 2017
+  }
+];
+
+export const INITIAL_REQUESTS: PassengerRequest[] = [
+  {
+    id: 'req-1',
+    passengerName: 'Хулан С.',
+    passengerPhone: '95123456',
+    passengerAvatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=200',
+    departure: 'Улаанбаатар',
+    destination: 'Хөвсгөл',
+    preferredDate: '2026-06-12',
+    seatsNeeded: 2,
+    maxPricePerSeat: 70000,
+    description: 'Найзын хамт Мөрөн хот руу явах унаанд сууна. Суудал тухтай, ачаа авах боломжтой машин хайж байна.',
+    createdAt: '2026-06-08T08:30:00Z'
+  },
+  {
+    id: 'req-2',
+    passengerName: 'Билгүүн Т.',
+    passengerPhone: '89897766',
+    passengerAvatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=200',
+    departure: 'Улаанбаатар',
+    destination: 'Өвөрхангай',
+    preferredDate: '2026-06-14',
+    seatsNeeded: 1,
+    maxPricePerSeat: 40000,
+    description: 'Хархорин сум орно. Даатгалтай машин байвал зүгээр байна.',
+    createdAt: '2026-06-08T09:12:00Z'
+  },
+  {
+    id: 'req-3',
+    passengerName: 'Ганбаатар О.',
+    passengerPhone: '99115544',
+    passengerAvatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=200',
+    departure: 'Архангай',
+    destination: 'Улаанбаатар',
+    preferredDate: '2026-06-11',
+    seatsNeeded: 3,
+    maxPricePerSeat: 35000,
+    description: 'Цэцэрлэг хотоос УБ руу гэр бүлээрээ буцна. Приус эсвэл Альфард байвал сайн байна.',
+    createdAt: '2026-06-07T12:00:00Z'
+  }
+];
+
+export const INITIAL_BOOKINGS: Booking[] = [
+  {
+    id: 'booking-user-initial',
+    tripId: 'trip-1',
+    passengerId: 'current-user-pax',
+    passengerName: 'Төгөлдөр А. (Би)',
+    passengerPhone: '88009988',
+    seatsBooked: 1,
+    totalPrice: 25000,
+    bookingTime: '2026-06-08T09:20:00Z',
+    status: 'CONFIRMED',
+    insuranceSelected: true,
+    selectedSeatsList: [1],
+    doorstepDeliverySelected: false,
+    isCheckedIn: false
+  }
+];
+
+export const INITIAL_DELIVERIES: PackageDelivery[] = [
+  {
+    id: 'del-1',
+    senderName: 'Саруул Т.',
+    senderPhone: '99887766',
+    senderAvatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=200',
+    departure: 'Улаанбаатар',
+    destination: 'Орхон',
+    packageSize: 'MEDIUM',
+    doorstepDelivery: true,
+    targetPrice: 15000,
+    description: 'Эрдэнэт хот руу бичиг баримт бүхий дугтуй болон 1 жижиг хайрцаг явуулна. Аймагтаа очоод гэрт нь хүргүүлэх үйлчилгээ багтсан бол сайн байна.',
+    createdAt: '2026-06-08T08:50:00Z',
+    status: 'ACTIVE'
+  },
+  {
+    id: 'del-2',
+    senderName: 'Очирбат Б.',
+    senderPhone: '88114422',
+    senderAvatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200',
+    departure: 'Улаанбаатар',
+    destination: 'Ховд',
+    packageSize: 'LARGE',
+    doorstepDelivery: false,
+    targetPrice: 35000,
+    description: 'Ховд аймаг руу машины сэлбэг (амортизатор 2 ширхэг) дайж явуулна. Ачааны зай томтой Альфард тэрэг байвал зүгээр байна.',
+    createdAt: '2026-06-08T09:05:00Z',
+    status: 'ACTIVE'
+  }
+];
+
